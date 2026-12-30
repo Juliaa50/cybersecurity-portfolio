@@ -41,18 +41,49 @@ h2{font-size:1.45rem;margin-bottom:6px}
 .timeline p{color:var(--muted)}
 footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem}
 #matrix{position:fixed;inset:0;z-index:-1;opacity:.28}h1,h2,h3{font-family:"Playfair Display",serif;letter-spacing:0}.card p,.sub,.item p{font-family:"Newsreader",Georgia,serif;font-size:1.08rem;line-height:1.8}h3{letter-spacing:-.02em}h1{font-weight:900}h2{font-weight:800}.card p{line-height:1.75}
+
+html{scroll-behavior:smooth}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(0,255,136,.22),0 14px 34px rgba(0,0,0,.55)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.termline{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--accent);font-size:.92rem;min-height:1.4em}
+.cursor{display:inline-block;width:8px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
+.stat .num{font-family:"Playfair Display",serif;font-size:2.1rem;font-weight:800;color:var(--accent);line-height:1}
+.stat .lbl{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.soc{background:#010a05;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 0 32px rgba(0,255,136,.12)}
+.soc-head{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:50%}
+.soc-controls{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--border)}
+.scen{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-family:"Poppins",sans-serif;font-weight:600;cursor:pointer}
+.scen[aria-pressed="true"]{background:var(--accent);color:#02240f;border-color:var(--accent)}
+.runbtn{background:var(--accent);color:#02240f;border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;font-family:"Poppins",sans-serif;box-shadow:0 0 16px rgba(0,255,136,.4)}
+.soc-log{font-family:"JetBrains Mono",monospace;font-size:.8rem;line-height:1.7;padding:16px;min-height:190px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.soc-log .dim{color:#5da87c}.soc-log .bad{color:#ff7b7b}.soc-log .ok{color:var(--accent2)}
+.soc-alerts{display:grid;gap:10px;padding:0 16px 16px}
+.alert{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 14px;animation:slidein .4s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.badge{font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:4px 9px;border-radius:999px;white-space:nowrap;margin-top:2px}
+.badge.critical{background:#ff3b3b;color:#fff}.badge.high{background:#ff8a00;color:#1a0d00}.badge.medium{background:#ffd60a;color:#1a1500}.badge.clear{background:var(--accent);color:#02240f}
+.alert b{display:block}.alert span{color:var(--muted);font-size:.9rem}
+.timeline .item::before{box-shadow:0 0 12px rgba(0,255,136,.8)}
+.timeline .when{font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.cursor,.alert{animation:none}.card{transition:none}}
 </style>
 </head>
 <body><canvas id="matrix"></canvas>
 <nav><div class="inner">
   <span class="brand">🛡️ Julia Kabangu</span>
   <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-  <a href="#labs">Labs</a><a href="#certificates">Certificates</a><a href="#journey">Journey</a>
+  <a href="#demo">SOC Demo</a><a href="#labs">Labs</a><a href="#certificates">Certificates</a>
   <a href="https://github.com/Juliaa50" target="_blank" rel="noopener">GitHub</a>
 </div></nav>
 <div class="wrap">
   <div class="hero">
-    <div class="shield">🛡️</div><div style="font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--accent);font-size:.9rem">$ whoami — cybersecurity, in progress_</div>
+    <div class="shield">🛡️</div><div class="termline">$ <span id="typed">whoami — cybersecurity, in progress</span><span class="cursor" aria-hidden="true"></span></div>
     <h1>Cybersecurity, <em>keeping people safe</em></h1>
     <p>I'm building toward remote cybersecurity work — learning by building real
        projects, studying computer science, and documenting every step here.
@@ -63,10 +94,37 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem}
     <div class="tags">Portland, Oregon • Western Governors University — Computer Science</div>
   </div>
 
+
+  <div class="stats" aria-label="Portfolio numbers">
+    <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Certifications · Nov 2026</div></div>
+    <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Live security projects</div></div>
+    <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">SOC detection rule types</div></div>
+    <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">SOC Lab tests passing</div></div>
+  </div>
+
   <section id="projects">
     <h2>🧰 Projects</h2>
     <p class="sub">Real things I've built while learning. More landing here as I go.</p>
     <div class="grid" id="projectsGrid"></div>
+  </section>
+
+
+  <section id="demo">
+    <h2>🖥️ Try it: mini SOC demo</h2>
+    <p class="sub">A tiny in-browser taste of my <a href="https://github.com/Juliaa50/home-soc-lab" target="_blank" rel="noopener">Home SOC Lab</a> — pick a simulated scenario, run the analysis, and watch the same detection rules fire. Sample data only; no real hosts.</p>
+    <div class="soc">
+      <div class="soc-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>soc_analyzer.py — simulated logs</span><span style="margin-left:auto" id="socStatus">READY</span></div>
+      <div class="soc-controls" role="group" aria-label="Choose a scenario">
+        <button class="scen" data-scen="brute" aria-pressed="true">SSH brute force</button>
+        <button class="scen" data-scen="scan" aria-pressed="false">Port scan + scanner</button>
+        <button class="scen" data-scen="normal" aria-pressed="false">Normal traffic</button>
+        <button class="runbtn" id="runSoc">▶ Run analysis</button>
+      </div>
+      <div class="soc-log" id="socLog" aria-live="polite"><span class="dim">$ python3 soc_analyzer.py sample_logs/*.log
+# choose a scenario, then Run analysis…</span></div>
+      <div class="soc-alerts" id="socAlerts"></div>
+    </div>
+    <p class="sub" style="margin-top:12px">Rules mirror the lab: brute force = 5+ failed logins in 5 minutes · success after 3+ failures = critical · port scan = 8+ distinct ports/paths in 2 minutes · known scanner user agents flagged. Full code, tests and incident reports: <a href="https://github.com/Juliaa50/home-soc-lab" target="_blank" rel="noopener">github.com/Juliaa50/home-soc-lab</a></p>
   </section>
 
   <section id="skills">
@@ -126,11 +184,6 @@ footer{text-align:center;color:var(--muted);margin-top:48px;font-size:.92rem}
     <div class="grid" id="certsGrid"></div>
   </section>
 
-  <section id="journey">
-    <h2>🗺️ Learning journey</h2>
-    <p class="sub">The road so far, and where it's headed: IT foundations → Security+ → SOC analyst.</p>
-    <div class="timeline" id="journeyList"></div>
-  </section>
 
   <section id="about">
     <h2>👋 About</h2>
@@ -175,14 +228,6 @@ const CERTIFICATES = [
   { title: "Cybersecurity Foundations: Governance, Risk, and Compliance (GRC)", blurb: "LinkedIn · Issued Nov 2026 · Cybersecurity, Governance, Risk Management, and Compliance (GRC)", url: "https://www.linkedin.com/learning/certificates/f9a08a95ecf9bccf0dd829f36fc17f4b9f140c618191a828821b0cce8702657a/", tag: "Certificate" },
   { title: "Networking Foundations: Networking Basics", blurb: "LinkedIn · Issued Nov 2026 · Network Administration", url: "https://www.linkedin.com/learning/certificates/401a8cf8ae90e32d9e80083ca85f0e43528854212a1bb34e5ebcc8da1f7e0db4/", tag: "Certificate" },
 ];
-const JOURNEY = [
-  { when: "2026", title: "Semiconductor manufacturing + CS degree underway",
-    blurb: "Working in the Portland semiconductor industry while studying computer science at WGU and practicing cybersecurity hands-on a few times a week." },
-  { when: "2026", title: "Built a Cyber Threat Intelligence Dashboard",
-    blurb: "Python automation with GitHub Actions: vulnerability monitoring and security scanning, deployed on GitHub Pages." },
-  { when: "Next", title: "Security+ and SOC analyst path",
-    blurb: "IT support foundations, then CompTIA Security+, hands-on labs, and toward a remote SOC analyst role." },
-];
 
 function cards(el, items){
   document.getElementById(el).innerHTML = items.map(i =>
@@ -194,14 +239,95 @@ cards("projectsGrid", PROJECTS);
 cards("certsGrid", CERTIFICATES);
 document.getElementById("skillsChips").innerHTML =
   SKILLS.map(s => '<span class="chip">' + s + '</span>').join("");
-document.getElementById("journeyList").innerHTML = JOURNEY.map(j =>
-  '<div class="item"><div class="when">' + j.when + '</div><h3>' + j.title + '</h3><p>' + j.blurb + '</p></div>'
-).join("");
+
+
+// --- reveal on scroll ---
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('section,.stat').forEach(el=>el.classList.add('reveal'));
+if(reduced||!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+
+// --- count-up stats ---
+function countUp(el){const end=+el.dataset.count;if(reduced){el.textContent=end;return}
+let cur=0;const step=Math.max(1,Math.round(end/24));const iv=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(iv)}el.textContent=cur},45);}
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);sio.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.num[data-count]').forEach(el=>sio.observe(el));
+
+// --- typing hero line ---
+(function(){const el=document.getElementById('typed');if(!el||reduced)return;
+const lines=['whoami — cybersecurity, in progress','tail -f auth.log | detect --brute-force','status: building, learning, defending'];
+let li=0,ci=lines[0].length,del=false;
+setInterval(()=>{const s=lines[li];
+if(!del){ci++;if(ci>=s.length+14)del=true;}
+else{ci--;if(ci<=0){del=false;li=(li+1)%lines.length;}}
+el.textContent=s.slice(0,Math.max(0,Math.min(ci,s.length)));},70);})();
+
+// --- mini SOC demo (simulated sample data, mirrors Home SOC Lab rules) ---
+const SCEN={
+brute:{lines:[
+['dim','$ python3 soc_analyzer.py sample_logs/auth.log'],
+['','10:02:11 auth  Failed password for deploy from 203.0.113.7 port 51234 ssh2'],
+['','10:02:19 auth  Failed password for deploy from 203.0.113.7 port 51240 ssh2'],
+['','10:02:27 auth  Failed password for root from 203.0.113.7 port 51251 ssh2'],
+['','10:02:35 auth  Failed password for deploy from 203.0.113.7 port 51266 ssh2'],
+['','10:02:44 auth  Failed password for deploy from 203.0.113.7 port 51271 ssh2'],
+['','10:02:52 auth  Failed password for admin from 203.0.113.7 port 51280 ssh2'],
+['','10:03:01 auth  Failed password for deploy from 203.0.113.7 port 51290 ssh2'],
+['','10:03:09 auth  Failed password for deploy from 203.0.113.7 port 51302 ssh2'],
+['bad','10:03:17 auth  Accepted password for deploy from 203.0.113.7 port 51310 ssh2'],
+['dim','— analysis complete: 9 events, 2 alerts —']],
+alerts:[
+['high','brute_force','8 failed logins from 203.0.113.7 within 5 minutes (threshold: 5).'],
+['critical','successful_login_after_failures','deploy logged in from 203.0.113.7 after repeated failures — possible compromise. Isolate, reset credentials, review session.']]},
+scan:{lines:[
+['dim','$ python3 soc_analyzer.py sample_logs/access.log sample_logs/firewall.log'],
+['','10:14:02 fw    DENY 198.51.100.23 -> :22,:80,:443,:3306,:5432,:8080,:8443,:9200'],
+['','10:14:20 web   GET /.env 404  ua="sqlmap/1.8"'],
+['','10:14:24 web   GET /.git/config 404  ua="sqlmap/1.8"'],
+['','10:14:31 web   GET /wp-login.php 404  ua="Nikto/2.5"'],
+['','10:14:40 web   GET /admin 404  ua="Nikto/2.5"'],
+['dim','— analysis complete: 5 events, 3 alerts —']],
+alerts:[
+['medium','port_scan','198.51.100.23 probed 8+ distinct ports/paths within 2 minutes (threshold: 8).'],
+['medium','suspicious_user_agent','sqlmap user agent sweeping sensitive paths (/.env, /.git/config).'],
+['medium','suspicious_user_agent','Nikto user agent probing /wp-login.php and /admin.']]},
+normal:{lines:[
+['dim','$ python3 soc_analyzer.py sample_logs/auth.log sample_logs/access.log'],
+['ok','09:01:04 auth  Accepted publickey for julia from 192.0.2.14'],
+['ok','09:02:37 web   GET / 200  ua="Mozilla/5.0"'],
+['ok','09:03:12 web   GET /about 200  ua="Mozilla/5.0"'],
+['ok','09:05:48 auth  Accepted publickey for julia from 192.0.2.14'],
+['dim','— analysis complete: 4 events, 0 alerts —']],
+alerts:[
+['clear','all_clear','No rule fired. Normal traffic stays quiet — false-positive control matters as much as detection.']]}
+};
+let scen='brute',running=false;
+document.querySelectorAll('.scen').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.scen').forEach(x=>x.setAttribute('aria-pressed','false'));
+b.setAttribute('aria-pressed','true');scen=b.dataset.scen;
+document.getElementById('socStatus').textContent='READY';}));
+document.getElementById('runSoc').addEventListener('click',()=>{
+if(running)return;running=true;
+const log=document.getElementById('socLog'),box=document.getElementById('socAlerts'),st=document.getElementById('socStatus');
+log.innerHTML='';box.innerHTML='';st.textContent='ANALYZING…';
+const data=SCEN[scen];let i=0;
+function nextLine(){
+if(i<data.lines.length){const[cls,txt]=data.lines[i++];
+const d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;
+setTimeout(nextLine,reduced?0:260);}
+else{data.alerts.forEach((a,j)=>setTimeout(()=>{
+const d=document.createElement('div');d.className='alert';
+d.innerHTML='<span class="badge '+a[0]+'">'+a[0].toUpperCase()+'</span><div><b>'+a[1]+'</b><span>'+a[2]+'</span></div>';
+box.appendChild(d);
+if(j===data.alerts.length-1){st.textContent='DONE';running=false;}
+},reduced?0:j*420));}}
+nextLine();});
 
 const c=document.getElementById('matrix'),x=c.getContext('2d');let W,H,cols,drops;
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}
 size();addEventListener('resize',size);
-setInterval(()=>{x.fillStyle='rgba(2,6,4,.08)';x.fillRect(0,0,W,H);x.fillStyle='#00ff88';x.font='15px monospace';
+if(!reduced)setInterval(()=>{x.fillStyle='rgba(2,6,4,.08)';x.fillRect(0,0,W,H);x.fillStyle='#00ff88';x.font='15px monospace';
 drops.forEach((y,i)=>{x.fillText('01<>/{}#$'.charAt(Math.random()*9|0),i*18,y*18);drops[i]=y*18>H&&Math.random()>.976?0:y+1})},50);
 </script>
 </body>
