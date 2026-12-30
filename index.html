@@ -93,8 +93,9 @@ html{scroll-behavior:smooth}
   <div class="hero">
     <div class="shield">🛡️</div><div class="termline">$ <span id="typed">whoami — cybersecurity, in progress</span><span class="cursor" aria-hidden="true"></span></div>
     <h1>Cybersecurity, <em>keeping people safe</em></h1>
-    <p>I'm building toward remote cybersecurity work — learning by building real
-       projects, studying computer science, and documenting every step here.
+    <p>Security engineering in progress: detection, vulnerability management,
+       IAM access reviews, and CI/CD security automation — learning by building
+       real projects and documenting every step here.
        This page grows as I do: new skills, new projects, new certificates.</p>
     <a class="btn" href="https://github.com/Juliaa50" target="_blank" rel="noopener">GitHub @Juliaa50</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/julia-kabangu-82164a448" target="_blank" rel="noopener">LinkedIn</a>
@@ -105,7 +106,7 @@ html{scroll-behavior:smooth}
 
   <div class="stats" aria-label="Portfolio numbers">
     <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Certifications · Nov 2026</div></div>
-    <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Live security projects</div></div>
+    <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Live security projects</div></div>
     <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">SOC detection rule types</div></div>
     <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">SOC Lab tests passing</div></div>
   </div>
@@ -196,6 +197,18 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+
+  <section id="secfocus">
+    <h2>🎯 Security engineering focus</h2>
+    <p class="sub">The areas I'm building in, each backed by a project above — shown, not just claimed.</p>
+    <div class="grid">
+      <div class="card"><h3>Vulnerability management</h3><p>Scheduled vulnerability monitoring and security scanning with findings surfaced in a live dashboard.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">Threat Intelligence Dashboard</p></div>
+      <div class="card"><h3>Detection &amp; SIEM concepts</h3><p>Log ingestion, detection rules, severity alerts, tuning for false positives, and incident reports.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">Home SOC Lab + demo</p></div>
+      <div class="card"><h3>CI/CD security</h3><p>Automated security checks in GitHub Actions pipelines, early in the development lifecycle.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">GitHub Actions • Certified Nov 2026</p></div>
+      <div class="card"><h3>Access &amp; compliance</h3><p>IAM access reviews with SQL: MFA gaps, dormant accounts, key hygiene, least-privilege and privilege-escalation checks on a simulated IAM dataset, plus GRC foundations.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">AccessAudit • GRC Certified</p></div>
+    </div>
+  </section>
+
   <section id="labs">
     <h2>🧪 Labs &amp; practice</h2>
     <p class="sub">Where the learning gets hands-on. Each lab I finish lands here with what I actually did.</p>
@@ -252,17 +265,18 @@ html{scroll-behavior:smooth}
    New project / skill / milestone? Same idea.
    ============================================================ */
 const PROJECTS = [
-  { title: "🛡️ PhishShield — Phishing URL Risk Analyzer", blurb: "Featured project: pure-Python detection tool that scores any URL 0–100 for phishing signals — brand impersonation, typosquat edit distance, IP hosts, the @ trick, punycode, suspicious TLDs — and explains every signal in plain words. CLI, JSON and batch modes, 16 tests, zero dependencies. Try the live demo below.", url: "https://github.com/Juliaa50/phishshield", tag: "Python · Phishing Defense · Detection" },
-  { title: "Home SOC Lab", blurb: "Python log analyzer detecting brute force, port scans, and suspicious user agents across auth, web, and firewall logs, with incident reports and tests.", url: "https://github.com/Juliaa50/home-soc-lab", tag: "Python · Detection · SOC" },
   { title: "Cyber Threat Intelligence Dashboard",
-    blurb: "Automated threat-intel dashboard built with Python, GitHub Actions and GitHub Pages — vulnerability monitoring, security scanning, and automated CI/CD workflows.",
-    url: "https://github.com/Juliaa50/threat-watch-dashboard", tag: "Python • Automation • CI/CD" },
+    blurb: "Vulnerability management + CI/CD security: automated threat-intel dashboard in Python with GitHub Actions and GitHub Pages — vulnerability monitoring, security scanning, and automated CI/CD workflows on a schedule.",
+    url: "https://github.com/Juliaa50/threat-watch-dashboard", tag: "Python • Vulnerability Management • CI/CD" },
+  { title: "Home SOC Lab", blurb: "Detection & SIEM concepts: Python log analyzer detecting brute force, port scans, and suspicious user agents across auth, web, and firewall logs, with severity alerts, incident reports and tests. Try the demo below.", url: "https://github.com/Juliaa50/home-soc-lab", tag: "Python · Detection · SOC / SIEM concepts" },
+  { title: "🔐 AccessAudit — IAM Access Review + SQL", blurb: "Access & compliance: IAM access-review tool in Python + SQLite. Loads a simulated cloud IAM dataset (users, groups, policies, keys, MFA), runs documented SQL security queries, and reports explainable findings — admin without MFA, dormant accounts, old keys, wildcard policies, public resources, privilege-escalation paths — with remediation steps. 17 tests, zero dependencies.", url: "https://github.com/Juliaa50/access-audit", tag: "Python · SQL (SQLite) · IAM Access Reviews" },
+  { title: "🛡️ PhishShield — Phishing URL Risk Analyzer", blurb: "Detection engineering: pure-Python tool that scores any URL 0–100 for phishing signals — brand impersonation, typosquat edit distance, IP hosts, the @ trick, punycode, suspicious TLDs — and explains every signal in plain words. CLI, JSON and batch modes, 16 tests. Try the live demo below.", url: "https://github.com/Juliaa50/phishshield", tag: "Python · Phishing Defense · Detection" },
   { title: "Git & GitHub journey",
     blurb: "Learning Git and GitHub in public — repos, commits, and version-control practice.",
     url: "https://github.com/Juliaa50/git-journey", tag: "Git • GitHub" },
 ];
 const SKILLS = ["Python","Git & GitHub","GitHub Actions / CI/CD","Threat intelligence basics",
-  "Vulnerability monitoring","HTML / CSS","Computer science fundamentals","Security awareness","IT troubleshooting","Microsoft Office / Google Workspace","HIPAA & confidentiality practices","English • French • Lingala • Swahili"];
+  "Vulnerability monitoring","Detection rules","Incident reporting","Security automation","IAM access reviews","SQL (SQLite)","AI-assisted development","HTML / CSS","Computer science fundamentals","Security awareness","IT troubleshooting","Microsoft Office / Google Workspace","HIPAA & confidentiality practices","English • French • Lingala • Swahili"];
 const CERTIFICATES = [
   { title: "Practical GitHub Actions", blurb: "LinkedIn · Issued Nov 2026 · GitHub", url: "https://www.linkedin.com/learning/certificates/18572096450aee56792ecb0905765085a26cd0c1c2fd01625079584bb800de9d/", tag: "Certificate" },
   { title: "Cybersecurity Foundations: Governance, Risk, and Compliance (GRC)", blurb: "LinkedIn · Issued Nov 2026 · Cybersecurity, Governance, Risk Management, and Compliance (GRC)", url: "https://www.linkedin.com/learning/certificates/f9a08a95ecf9bccf0dd829f36fc17f4b9f140c618191a828821b0cce8702657a/", tag: "Certificate" },
@@ -296,7 +310,7 @@ document.querySelectorAll('.num[data-count]').forEach(el=>sio.observe(el));
 
 // --- typing hero line ---
 (function(){const el=document.getElementById('typed');if(!el||reduced)return;
-const lines=['whoami — cybersecurity, in progress','tail -f auth.log | detect --brute-force','status: building, learning, defending'];
+const lines=['whoami — cybersecurity, in progress','tail -f auth.log | detect --brute-force','status: building, learning, defending','focus --secops --vuln-mgmt --iam --ci-cd-security'];
 let li=0,ci=lines[0].length,del=false;
 setInterval(()=>{const s=lines[li];
 if(!del){ci++;if(ci>=s.length+14)del=true;}
