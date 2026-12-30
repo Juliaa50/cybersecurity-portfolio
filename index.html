@@ -71,6 +71,14 @@ html{scroll-behavior:smooth}
 .alert b{display:block}.alert span{color:var(--muted);font-size:.9rem}
 .timeline .item::before{box-shadow:0 0 12px rgba(0,255,136,.8)}
 .timeline .when{font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+
+.phish-input{width:100%;background:#010a05;border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:"JetBrains Mono",monospace;font-size:.9rem;padding:13px 15px;outline:none}
+.phish-input:focus{border-color:var(--accent);box-shadow:0 0 16px rgba(0,255,136,.25)}
+.meter{height:18px;background:#02120a;border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:16px 0 8px}
+.meter-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#00ff88,#ffd60a,#ff8a00,#ff3b3b);background-size:920px 100%;transition:width .9s cubic-bezier(.22,1,.36,1)}
+.phish-score{font-family:"Playfair Display",serif;font-size:2rem;font-weight:800;line-height:1}
+.phish-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.meter-fill{transition:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.cursor,.alert{animation:none}.card{transition:none}}
 </style>
 </head>
@@ -78,7 +86,7 @@ html{scroll-behavior:smooth}
 <nav><div class="inner">
   <span class="brand">🛡️ Julia Kabangu</span>
   <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-  <a href="#demo">SOC Demo</a><a href="#labs">Labs</a><a href="#certificates">Certificates</a>
+  <a href="#demo">SOC Demo</a><a href="#phishshield">PhishShield</a><a href="#labs">Labs</a><a href="#certificates">Certificates</a>
   <a href="https://github.com/Juliaa50" target="_blank" rel="noopener">GitHub</a>
 </div></nav>
 <div class="wrap">
@@ -97,7 +105,7 @@ html{scroll-behavior:smooth}
 
   <div class="stats" aria-label="Portfolio numbers">
     <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Certifications · Nov 2026</div></div>
-    <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Live security projects</div></div>
+    <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Live security projects</div></div>
     <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">SOC detection rule types</div></div>
     <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">SOC Lab tests passing</div></div>
   </div>
@@ -125,6 +133,37 @@ html{scroll-behavior:smooth}
       <div class="soc-alerts" id="socAlerts"></div>
     </div>
     <p class="sub" style="margin-top:12px">Rules mirror the lab: brute force = 5+ failed logins in 5 minutes · success after 3+ failures = critical · port scan = 8+ distinct ports/paths in 2 minutes · known scanner user agents flagged. Full code, tests and incident reports: <a href="https://github.com/Juliaa50/home-soc-lab" target="_blank" rel="noopener">github.com/Juliaa50/home-soc-lab</a></p>
+  </section>
+
+
+  <section id="phishshield">
+    <h2>🛡️ Try it: PhishShield demo</h2>
+    <p class="sub">My phishing URL risk analyzer, running right here in your browser. Paste a suspicious link — or tap an example — and watch it score the imitation tricks: brand names where they don't belong, near-miss spellings, raw IP hosts, pressure words. <b>Heuristic demo: it runs locally, nothing you type is sent anywhere, and a low score is never proof a link is safe.</b> Full Python tool, tests and signal table: <a href="https://github.com/Juliaa50/phishshield" target="_blank" rel="noopener">github.com/Juliaa50/phishshield</a></p>
+    <div class="soc">
+      <div class="soc-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>phishshield.py — heuristic, educational</span><span style="margin-left:auto" id="phishStatus">READY</span></div>
+      <div class="soc-controls" role="group" aria-label="Example URLs">
+        <button class="scen phish-ex" data-url="https://www.paypal.com/login">✅ Real PayPal login</button>
+        <button class="scen phish-ex" data-url="https://paypal.secure-login-verify.example.com/account/update">🚨 Fake PayPal</button>
+        <button class="scen phish-ex" data-url="http://203.0.113.7/login/verify-account">🚨 IP-address login</button>
+        <button class="scen phish-ex" data-url="https://www.paypal.com@evil.example.net/login">🚨 The @ trick</button>
+      </div>
+      <div style="padding:16px">
+        <label for="phishUrl" style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted)">URL TO ANALYZE</label>
+        <input class="phish-input" id="phishUrl" type="text" spellcheck="false" autocomplete="off"
+               value="https://paypal.secure-login-verify.example.com/account/update"
+               aria-label="URL to analyze">
+        <div style="margin-top:12px"><button class="runbtn" id="runPhish">🛡️ Analyze URL</button></div>
+        <div class="phish-head" aria-live="polite">
+          <span class="phish-score" id="phishScore">—</span>
+          <span class="badge clear" id="phishVerdict" style="font-size:.8rem">AWAITING ANALYSIS</span>
+          <span style="color:var(--muted);font-size:.9rem" id="phishHost"></span>
+        </div>
+        <div class="meter" role="progressbar" aria-label="Phishing risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="phishMeter"><div class="meter-fill" id="phishFill"></div></div>
+        <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted)"><span>0 LOW</span><span>20 MEDIUM</span><span>45 HIGH</span><span>70 CRITICAL</span><span>100</span></div>
+      </div>
+      <div class="soc-alerts" id="phishSignals"></div>
+    </div>
+    <p class="sub" style="margin-top:12px">Same weighted rules as the Python tool: brand impersonation · typosquat edit distance · IP host · @ trick · punycode · suspicious TLDs · shorteners · credential keywords. Safest habit: navigate to the official site/app yourself instead of trusting a sent link.</p>
   </section>
 
   <section id="skills">
@@ -213,6 +252,7 @@ html{scroll-behavior:smooth}
    New project / skill / milestone? Same idea.
    ============================================================ */
 const PROJECTS = [
+  { title: "🛡️ PhishShield — Phishing URL Risk Analyzer", blurb: "Featured project: pure-Python detection tool that scores any URL 0–100 for phishing signals — brand impersonation, typosquat edit distance, IP hosts, the @ trick, punycode, suspicious TLDs — and explains every signal in plain words. CLI, JSON and batch modes, 16 tests, zero dependencies. Try the live demo below.", url: "https://github.com/Juliaa50/phishshield", tag: "Python · Phishing Defense · Detection" },
   { title: "Home SOC Lab", blurb: "Python log analyzer detecting brute force, port scans, and suspicious user agents across auth, web, and firewall logs, with incident reports and tests.", url: "https://github.com/Juliaa50/home-soc-lab", tag: "Python · Detection · SOC" },
   { title: "Cyber Threat Intelligence Dashboard",
     blurb: "Automated threat-intel dashboard built with Python, GitHub Actions and GitHub Pages — vulnerability monitoring, security scanning, and automated CI/CD workflows.",
@@ -323,6 +363,97 @@ box.appendChild(d);
 if(j===data.alerts.length-1){st.textContent='DONE';running=false;}
 },reduced?0:j*420));}}
 nextLine();});
+
+// --- PhishShield demo (JS port of phishshield.py core rules; local only) ---
+const PS_BRANDS={paypal:['paypal.com'],apple:['apple.com','icloud.com'],microsoft:['microsoft.com','live.com','outlook.com','office.com'],amazon:['amazon.com','amazon.co.uk','amazon.de','amazon.ca'],google:['google.com','gmail.com','youtube.com'],facebook:['facebook.com','meta.com'],instagram:['instagram.com'],netflix:['netflix.com'],chase:['chase.com','jpmorganchase.com'],bankofamerica:['bankofamerica.com'],wellsfargo:['wellsfargo.com'],coinbase:['coinbase.com'],binance:['binance.com'],github:['github.com'],linkedin:['linkedin.com'],irs:['irs.gov'],usps:['usps.com'],fedex:['fedex.com'],dhl:['dhl.com']};
+const PS_TLDS=new Set('zip mov xyz top click link gq tk ml cf ga work support online site fun icu buzz rest cam monster quest sbs cfd'.split(' '));
+const PS_SHORT=new Set(['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','buff.ly','rebrand.ly','cutt.ly','shorturl.at','rb.gy','tiny.cc','s.id']);
+const PS_KW=['login','signin','sign-in','verify','verification','secure','update','password','passwd','account','confirm','suspended','unlock','recover','billing','wallet','auth','credential'];
+function psLev(a,b){if(a===b)return 0;let prev=Array.from({length:b.length+1},(_,i)=>i);
+for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++){cur.push(Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)));}prev=cur;}return prev[b.length];}
+function psAnalyze(raw){
+  const url=raw.trim(),sig=[];const add=(n,p,d)=>sig.push({name:n,points:p,detail:d});
+  let u;try{u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(url)?url:'http://'+url);}catch(e){return{score:30,verdict:'medium',host:'',signals:[{name:'unparseable_url',points:30,detail:'No readable host name — treat it with suspicion.'}]};}
+  const scheme=u.protocol.replace(':',''),host=u.hostname.toLowerCase().replace(/\.$/,'');
+  const labels=host.split('.').filter(Boolean);
+  const multi=['co.uk','org.uk','com.au','co.jp','com.br','co.in'].includes(labels.slice(-2).join('.'));
+  const reg=labels.length<=2?host:labels.slice(multi?-3:-2).join('.');
+  const subs=labels.slice(0,labels.length-reg.split('.').length);
+  const sld=reg.split('.')[0],tld=labels[labels.length-1];
+  const isIP=/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.includes(':');
+  if(scheme==='http')add('plain_http',10,'Uses http:// instead of https:// — not encrypted, unusual for a login page.');
+  else if(scheme!=='https')add('odd_scheme',15,'Unusual scheme ('+scheme+'://) instead of https://.');
+  if(isIP)add('ip_host',30,'Host is a raw IP address ('+host+') instead of a domain — brands almost never do this for logins.');
+  const authority=url.replace(/^[a-z][a-z0-9+.-]*:\/\//i,'').split('/')[0];
+  if(authority.includes('@')){add('at_symbol',30,"Contains '@' before the host — the browser goes to the part AFTER it; the rest is decoration.");
+    const ui=authority.slice(0,authority.lastIndexOf('@')).toLowerCase().replace(/[-.]/g,'');
+    for(const b in PS_BRANDS){if(ui.includes(b)&&!PS_BRANDS[b].includes(reg)){add('brand_impersonation',25,"'"+b+"' sits before the '@' to look like the destination, but the browser goes to "+reg+'.');break;}}}
+  if(host.includes('xn--'))add('punycode',25,'Punycode host (xn--) — characters that can imitate Latin letters (homograph trick).');
+  const parts={subdomain:subs.join('.'),domain:sld,path:u.pathname.toLowerCase()};
+  for(const b in PS_BRANDS){if(PS_BRANDS[b].includes(reg))continue;
+    for(const where in parts){if(parts[where].replace(/[-_]/g,'').includes(b)){
+      add('brand_impersonation',where==='path'?20:35,"'"+b+"' appears in the "+where+', but the real domain is '+reg+', not '+PS_BRANDS[b].join(' or ')+'.');break;}}}
+  if(!isIP){outer:for(const label of labels.slice(0,-1)){const clean=label.replace(/-/g,'');
+    for(const b in PS_BRANDS){if(PS_BRANDS[b].includes(reg)||clean===b)continue;
+      const d=psLev(clean,b),sw=clean.replace(/[0134578]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t',8:'b'}[c]));
+      if((d>=1&&d<=2&&b.length>=5)||(sw===b&&clean!==b)){add('typosquat_lookalike',30,"'"+label+"' is a near-miss spelling of '"+b+"' (edit distance "+d+') — typosquatting.');break outer;}}}}
+  if(PS_TLDS.has(tld)&&!isIP)add('suspicious_tld',15,'Ends in .'+tld+', a cheap TLD heavily abused for throwaway phishing sites.');
+  if(PS_SHORT.has(reg)||PS_SHORT.has(host))add('url_shortener',15,reg+' is a link shortener — the real destination is hidden.');
+  if(!isIP&&subs.length>=3)add('many_subdomains',15,subs.length+' subdomains stacked up — often used to bury the real domain.');
+  else if(!isIP&&subs.length===2)add('many_subdomains',8,'Two subdomains — more than most legitimate login pages use.');
+  const hl=isIP?[]:labels.slice(0,-1);
+  const hyph=Math.max(0,...hl.map(l=>(l.match(/-/g)||[]).length));
+  if(hyph>=2)add('hyphen_domain',12,'Domain name has '+hyph+' hyphens — real brands rarely hyphenate their own name like this.');
+  else if(hyph===1)add('hyphen_domain',6,'Domain name contains a hyphen, uncommon for a major brand.');
+  const digits=Math.max(0,...hl.map(l=>(l.match(/\d/g)||[]).length));
+  if(digits>=3)add('digits_in_domain',10,'Domain name contains '+digits+' digits — a throwaway-domain pattern.');
+  if(hl.some(l=>/[a-z]\d|\d[a-z]/.test(l)))add('letter_digit_mix',8,'Letters and digits mixed in the domain (e.g. paypa1), a lookalike trick.');
+  const kwText=(host+u.pathname+'?'+u.search).toLowerCase();
+  const found=PS_KW.filter(k=>kwText.includes(k));
+  if(found.length)add('credential_keywords',Math.min(20,6*found.length),'Credential-pressure words: '+found.join(', ')+' — phishing pages lean on login/verify/secure language.');
+  if(url.length>120)add('very_long_url',12,'URL is '+url.length+' characters — length hides the real destination.');
+  else if(url.length>75)add('long_url',6,'URL is '+url.length+' characters, longer than a typical login link.');
+  const enc=(url.match(/%[0-9a-fA-F]{2}/g)||[]).length;
+  if(enc>=4)add('encoded_chars',12,enc+' percent-encoded characters disguise readable text.');
+  if(u.port&&!['80','443'].includes(u.port))add('nonstandard_port',15,'Non-standard port '+u.port+' — login pages almost always use the default port.');
+  if(u.pathname.includes('//'))add('double_slash_path',8,"A '//' in the path can fake a redirect to another site.");
+  const official=Object.values(PS_BRANDS).some(o=>o.includes(reg));
+  const structural=new Set(['ip_host','at_symbol','punycode','brand_impersonation','typosquat_lookalike','url_shortener','nonstandard_port']);
+  let out=sig;
+  if(official&&!sig.some(s=>structural.has(s.name))){
+    out=sig.filter(s=>!['credential_keywords','hyphen_domain'].includes(s.name));
+    if(scheme==='https'&&!out.length)out=[{name:'official_domain',points:0,detail:reg+' is the official domain for this brand and the link uses https.'}];}
+  const score=Math.max(0,Math.min(100,out.reduce((a,s)=>a+s.points,0)));
+  return{score,host,signals:out,verdict:score>=70?'critical':score>=45?'high':score>=20?'medium':'low'};
+}
+function psRun(){
+  const r=psAnalyze(document.getElementById('phishUrl').value);
+  const scoreEl=document.getElementById('phishScore'),badge=document.getElementById('phishVerdict');
+  document.getElementById('phishStatus').textContent='DONE';
+  document.getElementById('phishHost').textContent=r.host?'real host: '+r.host:'';
+  badge.className='badge '+(r.verdict==='low'?'clear':r.verdict);
+  badge.style.fontSize='.8rem';badge.textContent=r.verdict.toUpperCase()+' RISK';
+  const fill=document.getElementById('phishFill');
+  document.getElementById('phishMeter').setAttribute('aria-valuenow',r.score);
+  requestAnimationFrame(()=>{fill.style.width=r.score+'%';});
+  if(reduced){scoreEl.textContent=r.score+'/100';}
+  else{let cur=0;const step=Math.max(1,Math.round(r.score/28));
+    const iv=setInterval(()=>{cur+=step;if(cur>=r.score){cur=r.score;clearInterval(iv);}scoreEl.textContent=cur+'/100';},30);}
+  const box=document.getElementById('phishSignals');box.innerHTML='';
+  const list=r.signals.length?[...r.signals].sort((a,b)=>b.points-a.points)
+    :[{name:'no_signals',points:0,detail:'No phishing signals detected — still not a guarantee of safety.'}];
+  list.forEach((s,j)=>setTimeout(()=>{
+    const d=document.createElement('div');d.className='alert';
+    const sev=s.points>=25?'critical':s.points>=15?'high':s.points>0?'medium':'clear';
+    d.innerHTML='<span class="badge '+sev+'">+'+s.points+'</span><div><b>'+s.name+'</b><span></span></div>';
+    d.querySelector('span:last-child').textContent=s.detail;box.appendChild(d);
+  },reduced?0:j*260));
+}
+document.getElementById('runPhish').addEventListener('click',psRun);
+document.getElementById('phishUrl').addEventListener('keydown',e=>{if(e.key==='Enter')psRun();});
+document.querySelectorAll('.phish-ex').forEach(b=>b.addEventListener('click',()=>{
+  document.getElementById('phishUrl').value=b.dataset.url;psRun();}));
+
 
 const c=document.getElementById('matrix'),x=c.getContext('2d');let W,H,cols,drops;
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}
