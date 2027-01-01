@@ -107,8 +107,8 @@ html{scroll-behavior:smooth}
   <div class="stats" aria-label="Portfolio numbers">
     <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Certifications · Nov 2026</div></div>
     <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Live security projects</div></div>
-    <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">SOC detection rule types</div></div>
-    <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">SOC Lab tests passing</div></div>
+    <div class="stat"><div class="num" data-count="6">0</div><div class="lbl">SOC detection rule types</div></div>
+    <div class="stat"><div class="num" data-count="14">0</div><div class="lbl">SOC Lab tests passing</div></div>
   </div>
 
   <section id="projects">
@@ -133,7 +133,7 @@ html{scroll-behavior:smooth}
 # choose a scenario, then Run analysis…</span></div>
       <div class="soc-alerts" id="socAlerts"></div>
     </div>
-    <p class="sub" style="margin-top:12px">Rules mirror the lab: brute force = 5+ failed logins in 5 minutes · success after 3+ failures = critical · port scan = 8+ distinct ports/paths in 2 minutes · known scanner user agents flagged. Full code, tests and incident reports: <a href="https://github.com/Juliaa50/home-soc-lab" target="_blank" rel="noopener">github.com/Juliaa50/home-soc-lab</a></p>
+    <p class="sub" style="margin-top:12px">Rules mirror the lab: brute force = 5+ failed logins in 5 minutes · password spraying = 5+ accounts from one IP, few tries each · success after 3+ failures = critical · port scan = 8+ distinct ports/paths in 2 minutes · scanner user agents and sensitive-file probes flagged · every alert mapped to MITRE ATT&CK. Full code, tests and incident reports: <a href="https://github.com/Juliaa50/home-soc-lab" target="_blank" rel="noopener">github.com/Juliaa50/home-soc-lab</a></p>
   </section>
 
 
@@ -268,7 +268,7 @@ const PROJECTS = [
   { title: "Cyber Threat Intelligence Dashboard",
     blurb: "Vulnerability management + CI/CD security: automated threat-intel dashboard in Python with GitHub Actions and GitHub Pages — vulnerability monitoring, security scanning, and automated CI/CD workflows on a schedule.",
     url: "https://github.com/Juliaa50/threat-watch-dashboard", tag: "Python • Vulnerability Management • CI/CD" },
-  { title: "Home SOC Lab", blurb: "Detection & SIEM concepts: Python log analyzer detecting brute force, port scans, and suspicious user agents across auth, web, and firewall logs, with severity alerts, incident reports and tests. Try the demo below.", url: "https://github.com/Juliaa50/home-soc-lab", tag: "Python · Detection · SOC / SIEM concepts" },
+  { title: "Home SOC Lab", blurb: "Detection & SIEM concepts: Python log analyzer detecting brute force, password spraying, port scans, scanner user agents, and sensitive-file probing across auth, web, and firewall logs — every alert mapped to MITRE ATT&CK, with severity alerts, incident reports and 14 tests. Try the demo below.", url: "https://github.com/Juliaa50/home-soc-lab", tag: "Python · Detection · SOC / SIEM concepts" },
   { title: "🔐 AccessAudit — IAM Access Review + SQL", blurb: "Access & compliance: IAM access-review tool in Python + SQLite. Loads a simulated cloud IAM dataset (users, groups, policies, keys, MFA), runs documented SQL security queries, and reports explainable findings — admin without MFA, dormant accounts, old keys, wildcard policies, public resources, privilege-escalation paths — with remediation steps. 17 tests, zero dependencies.", url: "https://github.com/Juliaa50/access-audit", tag: "Python · SQL (SQLite) · IAM Access Reviews" },
   { title: "🛡️ PhishShield — Phishing URL Risk Analyzer", blurb: "Detection engineering: pure-Python tool that scores any URL 0–100 for phishing signals — brand impersonation, typosquat edit distance, IP hosts, the @ trick, punycode, suspicious TLDs — and explains every signal in plain words. CLI, JSON and batch modes, 16 tests. Try the live demo below.", url: "https://github.com/Juliaa50/phishshield", tag: "Python · Phishing Defense · Detection" },
   { title: "Git & GitHub journey",
