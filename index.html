@@ -106,7 +106,7 @@ html{scroll-behavior:smooth}
 
   <div class="stats" aria-label="Portfolio numbers">
     <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Certifications · Nov 2026</div></div>
-    <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">Live security projects</div></div>
+    <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">Live security projects</div></div>
     <div class="stat"><div class="num" data-count="6">0</div><div class="lbl">SOC detection rule types</div></div>
     <div class="stat"><div class="num" data-count="14">0</div><div class="lbl">SOC Lab tests passing</div></div>
   </div>
@@ -202,7 +202,7 @@ html{scroll-behavior:smooth}
     <h2>🎯 Security engineering focus</h2>
     <p class="sub">The areas I'm building in, each backed by a project above — shown, not just claimed.</p>
     <div class="grid">
-      <div class="card"><h3>Vulnerability management</h3><p>Scheduled vulnerability monitoring and security scanning with findings surfaced in a live dashboard.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">Threat Intelligence Dashboard</p></div>
+      <div class="card"><h3>Vulnerability management</h3><p>Dependency vulnerability triage that ranks fixes by CVSS, exposure, and known-exploitation signals — with SLA bands and a CI gate — plus scheduled vulnerability monitoring in a live dashboard.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">VulnTriage • Threat Intelligence Dashboard</p></div>
       <div class="card"><h3>Detection &amp; SIEM concepts</h3><p>Log ingestion, detection rules, severity alerts, tuning for false positives, and incident reports.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">Home SOC Lab + demo</p></div>
       <div class="card"><h3>CI/CD security</h3><p>Automated security checks in GitHub Actions pipelines, early in the development lifecycle.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">GitHub Actions • Certified Nov 2026</p></div>
       <div class="card"><h3>Access &amp; compliance</h3><p>IAM access reviews with SQL: MFA gaps, dormant accounts, key hygiene, least-privilege and privilege-escalation checks on a simulated IAM dataset, plus GRC foundations.</p><p style="margin-top:8px;color:var(--accent2);font-size:.85rem">AccessAudit • GRC Certified</p></div>
@@ -271,6 +271,7 @@ const PROJECTS = [
   { title: "Home SOC Lab", blurb: "Detection & SIEM concepts: Python log analyzer detecting brute force, password spraying, port scans, scanner user agents, and sensitive-file probing across auth, web, and firewall logs — every alert mapped to MITRE ATT&CK, with severity alerts, incident reports and 14 tests. Try the demo below.", url: "https://github.com/Juliaa50/home-soc-lab", tag: "Python · Detection · SOC / SIEM concepts" },
   { title: "🔐 AccessAudit — IAM Access Review + SQL", blurb: "Access & compliance: IAM access-review tool in Python + SQLite. Loads a simulated cloud IAM dataset (users, groups, policies, keys, MFA), runs documented SQL security queries, and reports explainable findings — admin without MFA, dormant accounts, old keys, wildcard policies, public resources, privilege-escalation paths — with remediation steps. 17 tests, zero dependencies.", url: "https://github.com/Juliaa50/access-audit", tag: "Python · SQL (SQLite) · IAM Access Reviews" },
   { title: "🛡️ PhishShield — Phishing URL Risk Analyzer", blurb: "Detection engineering: pure-Python tool that scores any URL 0–100 for phishing signals — brand impersonation, typosquat edit distance, IP hosts, the @ trick, punycode, suspicious TLDs — and explains every signal in plain words. CLI, JSON and batch modes, 16 tests. Try the live demo below.", url: "https://github.com/Juliaa50/phishshield", tag: "Python · Phishing Defense · Detection" },
+  { title: "🔎 VulnTriage — Dependency Vulnerability Triage", blurb: "Vulnerability management: pure-Python tool that matches requirements.txt / package.json against an advisory database and ranks what to fix first by CVSS × exposure + known-exploitation signals — an exploited 7.5 outranks a local-only 9.8 — with P1–P4 SLA bands, Markdown reports, a CI fail-on gate, and unpinned dependencies flagged instead of silently passing. 11 tests, simulated sample advisories.", url: "https://github.com/Juliaa50/vulntriage", tag: "Python · Vulnerability Management · CVSS / KEV Triage" },
   { title: "Git & GitHub journey",
     blurb: "Learning Git and GitHub in public — repos, commits, and version-control practice.",
     url: "https://github.com/Juliaa50/git-journey", tag: "Git • GitHub" },
